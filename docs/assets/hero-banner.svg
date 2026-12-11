@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="SentinelDeck Unified 30-in-1 Cybersecurity Operations Dashboard">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070C18" />
+      <stop offset="55%" stop-color="#0B1120" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <radialGradient id="skyGlow" cx="22%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="emeraldGlow" cx="85%" cy="25%" r="40%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0" />
+      <stop offset="30%" stop-color="#0EA5E9" stop-opacity="0.85" />
+      <stop offset="70%" stop-color="#10B981" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scanSweep" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.55" />
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="1196" height="336" rx="18" />
+    </clipPath>
+    <style>
+      .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .ring-cw { transform-origin: 185px 170px; animation: spinCw 24s linear infinite; }
+      .ring-ccw { transform-origin: 185px 170px; animation: spinCcw 18s linear infinite; }
+      .pulse-dot { animation: pulseFade 2.6s ease-in-out infinite; }
+      .sweep-beam { animation: sweepY 4.5s ease-in-out infinite; }
+      .bar-1 { animation: barFloat 3.4s ease-in-out infinite; }
+      .bar-2 { animation: barFloat 3.4s ease-in-out 0.6s infinite; }
+      .bar-3 { animation: barFloat 3.4s ease-in-out 1.2s infinite; }
+      .fade-in-up { animation: subtleFloat 6s ease-in-out infinite; }
+      @keyframes spinCw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinCcw {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes pulseFade {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.92); }
+      }
+      @keyframes sweepY {
+        0%, 100% { transform: translateY(-28px); opacity: 0.15; }
+        50% { transform: translateY(34px); opacity: 0.85; }
+      }
+      @keyframes barFloat {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 1; }
+      }
+      @keyframes subtleFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-2px); }
+      }
+    </style>
+  </defs>
+
+  <!-- Card Background & Subtle Grid -->
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="340" fill="url(#bgGrad)" />
+    <rect x="0" y="0" width="1200" height="340" fill="url(#gridPattern)" />
+    <rect x="0" y="0" width="1200" height="340" fill="url(#skyGlow)" />
+    <rect x="0" y="0" width="1200" height="340" fill="url(#emeraldGlow)" />
+    <rect x="0" y="0" width="1200" height="3" fill="url(#accentLine)" />
+  </g>
+  <rect x="2" y="2" width="1196" height="336" rx="18" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Animated Geometric Shield & Cryptographic Scan Rings -->
+  <g class="fade-in-up">
+    <!-- Outer concentric dashed ring -->
+    <circle cx="185" cy="170" r="96" fill="none" stroke="#0EA5E9" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="14 8 4 8" class="ring-cw" />
+    <!-- Inner dotted ring -->
+    <circle cx="185" cy="170" r="76" fill="none" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="4 7" class="ring-ccw" />
+    <!-- Cardinal ticks -->
+    <circle cx="185" cy="170" r="58" fill="#0F172A" fill-opacity="0.65" stroke="#1E293B" stroke-width="1" />
+
+    <!-- Shield Emblem -->
+    <path d="M185 110 L139 129 V166 C139 196.2 158.6 223.8 185 233 C211.4 223.8 231 196.2 231 166 V129 L185 110 Z"
+          fill="#0EA5E9" fill-opacity="0.11" stroke="#38BDF8" stroke-width="2.4" stroke-linejoin="round" />
+    <path d="M185 123 L150 137.5 V165 C150 188.6 165.1 210.4 185 218.2 C204.9 210.4 220 188.6 220 165 V137.5 L185 123 Z"
+          fill="#0B1120" fill-opacity="0.82" stroke="#1E293B" stroke-width="1.2" />
+
+    <!-- Animated horizontal cryptographic scan beam inside shield -->
+    <rect x="152" y="164" width="66" height="10" rx="5" fill="url(#scanSweep)" class="sweep-beam" />
+
+    <!-- Verified Checkmark -->
+    <path d="M170 171 L180 181 L201 160" fill="none" stroke="#10B981" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Main Title & Status Pill -->
+  <g transform="translate(310, 74)">
+    <!-- Status Badge -->
+    <rect x="0" y="0" width="318" height="28" rx="14" fill="#0F172A" stroke="#1E293B" stroke-width="1.2" />
+    <circle cx="17" cy="14" r="4.5" fill="#10B981" class="pulse-dot" style="transform-origin: 17px 14px;" />
+    <text x="30" y="18" class="mono" font-size="11.5" font-weight="600" fill="#94A3B8" letter-spacing="0.6">
+      LOCAL-FIRST SOC SUITE · INDEXEDDB VAULT
+    </text>
+
+    <!-- Brand Wordmark -->
+    <text x="0" y="84" class="sans" font-size="52" font-weight="700" fill="#F8FAFC" letter-spacing="-1.2">
+      SentinelDeck
+    </text>
+    <rect x="336" y="48" width="92" height="28" rx="8" fill="#0EA5E9" fill-opacity="0.14" stroke="#0EA5E9" stroke-opacity="0.35" stroke-width="1" />
+    <text x="382" y="66.5" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#38BDF8">
+      30-IN-1
+    </text>
+
+    <!-- Subtitle -->
+    <text x="0" y="120" class="sans" font-size="18.5" font-weight="400" fill="#94A3B8">
+      Privacy-First Unified Cybersecurity Operations Dashboard
+    </text>
+    <text x="0" y="147" class="mono" font-size="12" fill="#64748B">
+      AES-256-GCM · Binary PCAP &amp; EXIF · Cloudflare DoH · FastAPI Bridge
+    </text>
+
+    <!-- Tech & Architecture Feature Chips -->
+    <g transform="translate(0, 176)">
+      <rect x="0" y="0" width="136" height="32" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <circle cx="14" cy="16" r="3" fill="#0EA5E9" />
+      <text x="25" y="20" class="mono" font-size="11.5" fill="#E2E8F0">React 19 + TS</text>
+
+      <rect x="148" y="0" width="146" height="32" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <circle cx="162" cy="16" r="3" fill="#10B981" />
+      <text x="173" y="20" class="mono" font-size="11.5" fill="#E2E8F0">Dexie IndexedDB</text>
+
+      <rect x="306" y="0" width="146" height="32" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <circle cx="320" cy="16" r="3" fill="#38BDF8" />
+      <text x="331" y="20" class="mono" font-size="11.5" fill="#E2E8F0">30 Live Tools</text>
+
+      <rect x="464" y="0" width="152" height="32" rx="8" fill="#111827" stroke="#1E293B" stroke-width="1" />
+      <circle cx="478" cy="16" r="3" fill="#F59E0B" />
+      <text x="489" y="20" class="mono" font-size="11.5" fill="#E2E8F0">FastAPI Bridge</text>
+    </g>
+  </g>
+
+  <!-- Right-side Subtle Live Telemetry Card -->
+  <g transform="translate(996, 74)">
+    <rect x="0" y="0" width="166" height="190" rx="12" fill="#111827" fill-opacity="0.88" stroke="#1E293B" stroke-width="1.2" />
+    <text x="16" y="25" class="mono" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="0.8">
+      VAULT TELEMETRY
+    </text>
+    <line x1="16" y1="36" x2="150" y2="36" stroke="#1E293B" stroke-width="1" />
+
+    <text x="16" y="58" class="sans" font-size="11" fill="#94A3B8">Modules</text>
+    <text x="150" y="58" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#F8FAFC">30 / 30</text>
+    <rect x="16" y="66" width="134" height="5" rx="2.5" fill="#1E293B" />
+    <rect x="16" y="66" width="134" height="5" rx="2.5" fill="#10B981" class="bar-1" />
+
+    <text x="16" y="96" class="sans" font-size="11" fill="#94A3B8">Stores</text>
+    <text x="150" y="96" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#38BDF8">6 Tables</text>
+    <rect x="16" y="104" width="134" height="5" rx="2.5" fill="#1E293B" />
+    <rect x="16" y="104" width="104" height="5" rx="2.5" fill="#0EA5E9" class="bar-2" />
+
+    <text x="16" y="134" class="sans" font-size="11" fill="#94A3B8">Telemetry</text>
+    <text x="150" y="134" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#10B981">100% Local</text>
+    <rect x="16" y="142" width="134" height="5" rx="2.5" fill="#1E293B" />
+    <rect x="16" y="142" width="122" height="5" rx="2.5" fill="#38BDF8" class="bar-3" />
+
+    <rect x="16" y="160" width="134" height="20" rx="5" fill="#0B1120" stroke="#1E293B" stroke-width="1" />
+    <text x="83" y="173.5" text-anchor="middle" class="mono" font-size="10" fill="#10B981">
+      ZERO EXTERNAL DB
+    </text>
+  </g>
+</svg>

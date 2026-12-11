@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 72" width="1160" height="72" role="img" aria-label="SentinelDeck Capabilities Ticker">
+  <defs>
+    <linearGradient id="stripGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.16" />
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.16" />
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .pulse-1 { fill: #94A3B8; animation: stepGlow 4.5s ease-in-out 0s infinite; }
+      .pulse-2 { fill: #94A3B8; animation: stepGlow 4.5s ease-in-out 1.5s infinite; }
+      .pulse-3 { fill: #94A3B8; animation: stepGlow 4.5s ease-in-out 3.0s infinite; }
+      @keyframes stepGlow {
+        0%, 100% { fill: #94A3B8; }
+        25%, 45% { fill: #38BDF8; }
+      }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1158" height="70" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1.2" />
+  <rect x="2" y="2" width="1156" height="68" rx="11" fill="url(#stripGrad)" />
+
+  <circle cx="34" cy="36" r="4.5" fill="#10B981" />
+  <text x="50" y="40" class="mono pulse-1" font-size="12.5" font-weight="600">
+    01. Mounting IndexedDB Vault...
+  </text>
+
+  <text x="368" y="40" class="mono" font-size="13" fill="#334155">→</text>
+
+  <circle cx="406" cy="36" r="4.5" fill="#0EA5E9" />
+  <text x="422" y="40" class="mono pulse-2" font-size="12.5" font-weight="600">
+    02. Indexing 30 Security Modules...
+  </text>
+
+  <text x="760" y="40" class="mono" font-size="13" fill="#334155">→</text>
+
+  <circle cx="798" cy="36" r="4.5" fill="#10B981" />
+  <text x="814" y="40" class="mono pulse-3" font-size="12.5" font-weight="600">
+    03. Workspace Ready (Dark &amp; Light Mode)
+  </text>
+</svg>

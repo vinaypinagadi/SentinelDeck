@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 300" width="1160" height="300" role="img" aria-label="SentinelDeck Architecture and Cross-Tool Correlation Pipeline">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090F1D" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <pattern id="archGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1E293B" stroke-width="0.6" stroke-opacity="0.5" />
+    </pattern>
+    <style>
+      .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .flow-dash { stroke-dasharray: 6 6; animation: dashMove 1.8s linear infinite; }
+      .flow-dash-slow { stroke-dasharray: 5 7; animation: dashMove 2.8s linear infinite; }
+      .node-pulse { animation: softGlow 3.2s ease-in-out infinite; }
+      @keyframes dashMove {
+        to { stroke-dashoffset: -24; }
+      }
+      @keyframes softGlow {
+        0%, 100% { stroke-opacity: 0.45; }
+        50% { stroke-opacity: 0.95; }
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1158" height="298" rx="16" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5" />
+  <rect x="2" y="2" width="1156" height="296" rx="15" fill="url(#archGrid)" />
+
+  <!-- Header Label -->
+  <text x="28" y="34" class="mono" font-size="11.5" font-weight="600" fill="#64748B" letter-spacing="1">
+    UNIFIED CROSS-TOOL CORRELATION PIPELINE · recordToolExecution()
+  </text>
+
+  <!-- Animated Conduit Paths -->
+  <!-- Modules -> Vault -->
+  <path id="pathIn" d="M 332 130 C 378 130, 390 130, 434 130" fill="none" stroke="#0EA5E9" stroke-width="2" class="flow-dash" />
+  <!-- Vault -> Command Outputs -->
+  <path id="pathOut1" d="M 726 110 C 765 110, 775 84, 818 84" fill="none" stroke="#10B981" stroke-width="1.8" class="flow-dash" />
+  <path id="pathOut2" d="M 726 135 C 765 135, 775 152, 818 152" fill="none" stroke="#0EA5E9" stroke-width="1.8" class="flow-dash" />
+  <path id="pathOut3" d="M 726 162 C 765 162, 775 222, 818 222" fill="none" stroke="#F97316" stroke-width="1.8" class="flow-dash" />
+  <!-- Agent -> Modules -->
+  <path id="pathAgent" d="M 182 214 L 182 184" fill="none" stroke="#F59E0B" stroke-width="1.6" class="flow-dash-slow" />
+
+  <!-- Animated Telemetry Dots along paths -->
+  <circle r="3.5" fill="#38BDF8">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 332 130 C 378 130, 390 130, 434 130" />
+  </circle>
+  <circle r="3" fill="#10B981">
+    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 726 110 C 765 110, 775 84, 818 84" />
+  </circle>
+  <circle r="3" fill="#38BDF8">
+    <animateMotion dur="2.0s" repeatCount="indefinite" path="M 726 135 C 765 135, 775 152, 818 152" />
+  </circle>
+  <circle r="3" fill="#F97316">
+    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 726 162 C 765 162, 775 222, 818 222" />
+  </circle>
+
+  <!-- Node 1: Security Engines (Left) -->
+  <g transform="translate(28, 66)">
+    <rect x="0" y="0" width="304" height="118" rx="12" fill="#111827" stroke="#0EA5E9" stroke-width="1.4" class="node-pulse" />
+    <text x="16" y="25" class="mono" font-size="10.5" font-weight="600" fill="#38BDF8">EXECUTION LAYER · PILLARS 1–4</text>
+    <text x="16" y="48" class="sans" font-size="15.5" font-weight="600" fill="#F8FAFC">Client-Side Security Engines</text>
+    <text x="16" y="70" class="mono" font-size="11" fill="#94A3B8">• Web Crypto (AES-256-GCM / SHA-256)</text>
+    <text x="16" y="88" class="mono" font-size="11" fill="#94A3B8">• Binary PCAP / EXIF / OOXML Parsers</text>
+    <text x="16" y="106" class="mono" font-size="11" fill="#94A3B8">• Live Cloudflare DoH + Secret Scanner</text>
+  </g>
+
+  <!-- Optional Local Python Bridge (Bottom Left) -->
+  <g transform="translate(28, 214)">
+    <rect x="0" y="0" width="304" height="62" rx="10" fill="#111827" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2" />
+    <circle cx="18" cy="22" r="4" fill="#F59E0B" />
+    <text x="30" y="26" class="sans" font-size="13" font-weight="600" fill="#F8FAFC">Optional Python FastAPI Agent</text>
+    <text x="16" y="46" class="mono" font-size="11" fill="#94A3B8">127.0.0.1:8000 · TLS, WHOIS, Ports, LAN, ACL</text>
+  </g>
+
+  <!-- Node 2: IndexedDB Vault (Center) -->
+  <g transform="translate(434, 58)">
+    <rect x="0" y="0" width="292" height="196" rx="14" fill="#111827" stroke="#10B981" stroke-width="1.6" class="node-pulse" />
+    <rect x="14" y="14" width="264" height="26" rx="6" fill="#10B981" fill-opacity="0.12" />
+    <text x="146" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#34D399">
+      INDEXEDDB · SentinelDeckDB (Dexie.js)
+    </text>
+    <g transform="translate(18, 56)" class="mono" font-size="11.5">
+      <rect x="0" y="0" width="122" height="28" rx="6" fill="#0B1120" stroke="#1E293B" />
+      <text x="61" y="18" text-anchor="middle" fill="#E2E8F0">scan_runs</text>
+
+      <rect x="134" y="0" width="122" height="28" rx="6" fill="#0B1120" stroke="#1E293B" />
+      <text x="195" y="18" text-anchor="middle" fill="#E2E8F0">fim_baselines</text>
+
+      <rect x="0" y="38" width="122" height="28" rx="6" fill="#0B1120" stroke="#1E293B" />
+      <text x="61" y="56" text-anchor="middle" fill="#38BDF8">ioc_feeds</text>
+
+      <rect x="134" y="38" width="122" height="28" rx="6" fill="#0B1120" stroke="#1E293B" />
+      <text x="195" y="56" text-anchor="middle" fill="#E2E8F0">tracked_assets</text>
+
+      <rect x="0" y="76" width="122" height="28" rx="6" fill="#0B1120" stroke="#1E293B" />
+      <text x="61" y="94" text-anchor="middle" fill="#FBBF24">timeline_events</text>
+
+      <rect x="134" y="76" width="122" height="28" rx="6" fill="#0B1120" stroke="#1E293B" />
+      <text x="195" y="94" text-anchor="middle" fill="#F87171">alerts</text>
+    </g>
+    <text x="146" y="182" text-anchor="middle" class="sans" font-size="10.5" fill="#94A3B8">
+      Auto-matches IOCs &amp; escalates High/Critical findings
+    </text>
+  </g>
+
+  <!-- Node 3: Live Command Outputs (Right) -->
+  <g transform="translate(818, 56)">
+    <rect x="0" y="0" width="314" height="56" rx="10" fill="#111827" stroke="#1E293B" stroke-width="1.2" />
+    <circle cx="18" cy="28" r="4" fill="#10B981" />
+    <text x="32" y="24" class="sans" font-size="13.5" font-weight="600" fill="#F8FAFC">#28 Security Report Generator</text>
+    <text x="32" y="42" class="mono" font-size="10.5" fill="#94A3B8">Markdown (.md) · HTML · Print-to-PDF</text>
+  </g>
+
+  <g transform="translate(818, 124)">
+    <rect x="0" y="0" width="314" height="56" rx="10" fill="#111827" stroke="#1E293B" stroke-width="1.2" />
+    <circle cx="18" cy="28" r="4" fill="#0EA5E9" />
+    <text x="32" y="24" class="sans" font-size="13.5" font-weight="600" fill="#F8FAFC">#29 Incident Timeline Builder</text>
+    <text x="32" y="42" class="mono" font-size="10.5" fill="#94A3B8">Chronological Forensics · JSON &amp; CSV</text>
+  </g>
+
+  <g transform="translate(818, 192)">
+    <rect x="0" y="0" width="314" height="56" rx="10" fill="#111827" stroke="#F97316" stroke-opacity="0.55" stroke-width="1.2" />
+    <circle cx="18" cy="28" r="4" fill="#F97316" />
+    <text x="32" y="24" class="sans" font-size="13.5" font-weight="600" fill="#F8FAFC">#30 Lab Alert Dashboard</text>
+    <text x="32" y="42" class="mono" font-size="10.5" fill="#94A3B8">Live KPIs · Alert Triage · 30-Tool Launcher</text>
+  </g>
+</svg>
