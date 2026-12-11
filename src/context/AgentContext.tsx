@@ -1,12 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-export const AGENT_BASE_URL = 'http://127.0.0.1:8000';
+// Default to same-origin relative `/api/...` routes (routed to the `agent` service by Vercel
+// in production / `vercel dev`, and proxied to `127.0.0.1:8000` by Vite during local `vite` dev).
+// Can still be overridden with VITE_AGENT_URL when pointing at a standalone local agent.
+const AGENT_BASE_URL = (import.meta.env.VITE_AGENT_URL ?? '').replace(/\/+$/, '');
 
 interface AgentContextValue {
   online: boolean;
   checking: boolean;
   lastChecked: string | null;
   agentVersion: string | null;
+  agentBaseUrl: string;
   checkNow: () => Promise<boolean>;
   requestAgent: <T>(path: string, init?: RequestInit) => Promise<T>;
 }
@@ -23,7 +27,7 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   const checkNow = useCallback(async (): Promise<boolean> => {
     setChecking(true);
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 1400);
+    const timer = window.setTimeout(() => controller.abort(), 5000);
     try {
       const res = await fetch(`${AGENT_BASE_URL}/api/health`, {
         method: 'GET',
@@ -102,7 +106,17 @@ export function AgentProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <AgentContext.Provider value={{ online, checking, lastChecked, agentVersion, checkNow, requestAgent }}>
+    <AgentContext.Provider
+      value={{
+        online,
+        checking,
+        lastChecked,
+        agentVersion,
+        agentBaseUrl: AGENT_BASE_URL,
+        checkNow,
+        requestAgent,
+      }}
+    >
       {children}
     </AgentContext.Provider>
   );

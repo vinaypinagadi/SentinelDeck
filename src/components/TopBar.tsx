@@ -23,7 +23,7 @@ interface TopBarProps {
 
 export function TopBar({ onOpenCommandPalette, onOpenMobileMenu, onToast }: TopBarProps) {
   const { theme, toggleTheme } = useTheme();
-  const { online, checking, checkNow } = useAgent();
+  const { online, checking, agentBaseUrl, checkNow } = useAgent();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const [reseedIocs, setReseedIocs] = useState(true);
@@ -107,7 +107,7 @@ export function TopBar({ onOpenCommandPalette, onOpenMobileMenu, onToast }: TopB
           <button
             type="button"
             onClick={() => void checkNow()}
-            title="Click to probe local Python FastAPI agent (http://127.0.0.1:8000/api/health)"
+            title={`Click to probe Python FastAPI agent (${agentBaseUrl}/api/health)`}
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
               online
                 ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30'
